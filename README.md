@@ -1,30 +1,38 @@
 # Hackney.Shared.Person
-At Hackney, we have created NuGet Packages to prevent the duplication of common code when implementing our APIs.
-This NuGet package will store the shared code related to the person domain that can then be used in the relevant projects.
 
-## Using the package
-For full details on how to use the package(s) within this repository please read 
-[this wiki page](https://github.com/LBHackney-IT/lbh-core/wiki/Using-the-package(s)-from-the-Hackney.Core-repository).
+Shared NuGet package (`Hackney.Shared.Person`) containing the domain models, request/response boundary contracts, FluentValidation validators, DynamoDB persistence entity, and mapping factories for the Hackney **Person** domain.
+
+This repository is a class library, not a hosted API or event listener, so it defines no HTTP endpoints or SQS/SNS event handlers.
+
+## Tech Stack
+
+- **.NET 10** (`net10.0`) class library and xUnit test suite
+- **FluentValidation** & **Hackney.Core.Validation** for request validation
+- **Hackney.Core.DynamoDb** for `PersonDbEntity` (`Persons` table) mapping attributes and converters
+- **GitHub Actions** ([publish.yml](.github/workflows/publish.yml)) with **GitVersion** (`Mainline`) for NuGet packaging to GitHub Packages
+- **Docker / Docker Compose** for containerised test execution
+
+## Linked Repositories
+
+| Repository | Summary |
+| --- | --- |
+| [person-shared](https://github.com/LBHackney-IT/person-shared) | Shared NuGet package (`Hackney.Shared.Person`) defining person domain, request/response, and DynamoDB models |
+| [person-api](https://github.com/LBHackney-IT/person-api) | ASP.NET Core Web API on AWS Lambda exposing `api/v1/persons` and `api/v2/persons` endpoints |
+| [person-listener](https://github.com/LBHackney-IT/person-listener) | SQS-triggered AWS Lambda keeping the `Persons` table in sync with Tenure and Accounts events |
+
+## Data Sources & External Dependencies
+
+As a shared library, `Hackney.Shared.Person` makes no runtime database or HTTP calls. It defines persistence and contract dependencies consumed by `person-api` and `person-listener`:
+
+| Source / Dependency | Summary |
+| --- | --- |
+| `Persons` (DynamoDB table schema) | Mapped via `PersonDbEntity` using `Hackney.Core.DynamoDb` converters |
+| `Hackney.Shared.Tenure` | NuGet dependency used by `TenureDetails` (`TenureHelpers.IsTenureActive`) |
 
 ## Contributing
 
-### Automated Versioning
-The pipeline automatically updates the package version number.
+See [CONTRIBUTION.md](CONTRIBUTION.md) for build, test, and branching/release workflow details.
 
-Any specific version number follows the form `Major.Minor.Patch[-Suffix]`, where the components have the following meanings:
+## Contacts
 
-* *Major*: Breaking changes
-* *Minor*: New features, but backward compatible
-* *Patch*: Backwards compatible bug fixes only
-* *Suffix (optional)*: a hyphen followed by a string denoting a pre-release version
-
-### Branching Strategy
-
-In order for the pipeline to be able to run automated tests and create preview versions of packages, you must name your branch correctly.
-
-**Name your branch following the convention of `feature/<some-feature>`.** This will allow the pipeline to work correctly. 
-If all tests pass, a new version of your package will be publised on every commit. You can see published versions of packages [here](https://github.com/orgs/LBHackney-IT/packages?repo_name=person-shared).
-
-All preview versions of packages will have the suffix **`-feat-<branch-name>-<number>`**.
-
-This branch name in the package version has a character limit of **12 characters**, so try to name your branch accordingly, otherwise it will be cut off.
+- **Housing product team** at [mmh-project-team@hackney.gov.uk](mailto:mmh-project-team@hackney.gov.uk)
