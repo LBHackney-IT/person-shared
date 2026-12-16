@@ -1,4 +1,5 @@
 using Hackney.Shared.Person.Boundary.Request;
+using Hackney.Shared.Person.Domain;
 using Hackney.Shared.Person.Infrastructure;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,6 +24,7 @@ namespace Hackney.Shared.Person.Factories
                 DateOfBirth = updatePersonRequestObject.DateOfBirth,
                 PersonTypes = null,
                 Tenures = GetListOrNull(updatePersonRequestObject.Tenures),
+                AdditionalNeeds = updatePersonRequestObject.AdditionalNeeds?.Select(UpdatePersonRequestObject.NormalizeAdditionalNeed).ToList(),
                 DateOfDeath = updatePersonRequestObject.DateOfDeath
 
             };

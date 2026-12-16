@@ -28,6 +28,7 @@ namespace Hackney.Shared.Person.Tests
             databaseEntity.PlaceOfBirth.Should().Be(entity.PlaceOfBirth);
             databaseEntity.DateOfBirth.Should().Be(entity.DateOfBirth);
             databaseEntity.Tenures.Should().BeEquivalentTo(entity.Tenures);
+            databaseEntity.AdditionalNeeds.Should().BeEquivalentTo(entity.AdditionalNeeds);
             databaseEntity.DateOfDeath.Should().Be(entity.DateOfDeath);
             databaseEntity.PersonRef.Should().Be(entity.PersonRef);
         }
@@ -50,6 +51,7 @@ namespace Hackney.Shared.Person.Tests
             person.DateOfBirth.Should().Be(databaseEntity.DateOfBirth);
             person.PersonTypes.Should().BeEquivalentTo(databaseEntity.PersonTypes);
             person.Tenures.Should().BeEquivalentTo(databaseEntity.Tenures);
+            person.AdditionalNeeds.Should().BeEquivalentTo(databaseEntity.AdditionalNeeds);
             person.DateOfDeath.Should().Be(databaseEntity.DateOfDeath);
             person.PersonRef.Should().Be(databaseEntity.PersonRef);
         }

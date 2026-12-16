@@ -25,7 +25,8 @@ namespace Hackney.Shared.Person.Factories
                 DateOfBirth = createPersonRequestObject?.DateOfBirth,
                 Reason = createPersonRequestObject.Reason,
                 PersonTypes = GetListOrEmpty(createPersonRequestObject.PersonTypes),
-                Tenures = GetListOrEmpty(createPersonRequestObject.Tenures)
+                Tenures = GetListOrEmpty(createPersonRequestObject.Tenures),
+                AdditionalNeeds = GetListOrEmpty(createPersonRequestObject.AdditionalNeeds)
             };
         }
 

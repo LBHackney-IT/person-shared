@@ -75,6 +75,7 @@ namespace Hackney.Shared.Person.Boundary.Request.Validation
                 .WithErrorCode(ErrorCodes.XssCheckFailure)
                 .When(y => !string.IsNullOrEmpty(y.PlaceOfBirth));
             RuleForEach(x => x.Tenures).SetValidator(new TenureValidator());
+            RuleForEach(x => x.AdditionalNeeds).SetValidator(new AdditionalNeedValidator());
         }
     }
 }

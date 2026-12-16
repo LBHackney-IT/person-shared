@@ -21,6 +21,7 @@ namespace Hackney.Shared.Person
         public string Reason { get; set; }
         public IEnumerable<PersonType> PersonTypes { get; set; }
         public IEnumerable<TenureDetails> Tenures { get; set; }
+        public IEnumerable<AdditionalNeed> AdditionalNeeds { get; set; }
         public int? VersionNumber { get; set; }
         public DateTime? LastModified { get; set; }
         public DateTime? DateOfDeath { get; set; }

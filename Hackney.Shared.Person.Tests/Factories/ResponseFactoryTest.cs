@@ -73,6 +73,7 @@ namespace Hackney.Shared.Person.Tests.Factories
             response.PlaceOfBirth.Should().Be(person.PlaceOfBirth);
             response.DateOfBirth.Should().Be(ResponseFactory.FormatDateOfBirth(person.DateOfBirth));
             response.PersonTypes.Should().BeEquivalentTo(person.PersonTypes);
+            response.AdditionalNeeds.Should().BeEquivalentTo(person.AdditionalNeeds);
             if (hasDob) response.IsAMinor.Should().BeFalse();
             else response.IsAMinor.Should().BeNull();
             response.PersonRef.Should().Be(person.PersonRef);

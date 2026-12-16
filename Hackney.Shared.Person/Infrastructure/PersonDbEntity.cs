@@ -34,6 +34,9 @@ namespace Hackney.Shared.Person.Infrastructure
         [DynamoDBProperty(Converter = typeof(DynamoDbObjectListConverter<TenureDetails>))]
         public List<Domain.TenureDetails> Tenures { get; set; } = new List<TenureDetails>();
 
+        [DynamoDBProperty(Converter = typeof(DynamoDbObjectListConverter<AdditionalNeed>))]
+        public List<AdditionalNeed> AdditionalNeeds { get; set; } = new List<AdditionalNeed>();
+
         [DynamoDBVersion]
         public int? VersionNumber { get; set; }
 
