@@ -40,6 +40,7 @@ namespace Hackney.Shared.Person.Factories
                 PersonTypes = domain.PersonTypes,
                 Links = _apiLinkGenerator?.GenerateLinksForPerson(domain),
                 Tenures = SortTenures(domain.Tenures),
+                AdditionalNeeds = domain.AdditionalNeeds,
                 Reason = domain.Reason,
                 IsAMinor = domain.IsAMinor,
                 DateOfDeath = domain.DateOfDeath,

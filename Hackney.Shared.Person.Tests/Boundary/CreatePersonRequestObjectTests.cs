@@ -25,6 +25,8 @@ namespace Hackney.Shared.Person.Tests.Boundary
                                    .And.BeEmpty();
             result.Tenures.Should().NotBeNull()
                                .And.BeEmpty();
+            result.AdditionalNeeds.Should().NotBeNull()
+                                       .And.BeEmpty();
         }
 
         [Fact]
@@ -34,6 +36,7 @@ namespace Hackney.Shared.Person.Tests.Boundary
             var result = request.ToDatabase();
             result.PersonTypes.Should().BeEquivalentTo(request.PersonTypes);
             result.Tenures.Should().BeEquivalentTo(request.Tenures);
+            result.AdditionalNeeds.Should().BeEquivalentTo(request.AdditionalNeeds);
         }
     }
 }
