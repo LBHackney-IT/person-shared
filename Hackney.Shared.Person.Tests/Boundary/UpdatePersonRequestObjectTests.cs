@@ -38,7 +38,8 @@ namespace Hackney.Shared.Person.Tests.Boundary
                     {
                         Category = new AdditionalNeedItem { Code = "cat_1", Value = "Dummy Category" },
                         Attribute = new AdditionalNeedItem { Code = "attr_1", Value = "Dummy Attribute" },
-                        AttributeValue = new AdditionalNeedItem { Code = "val_1", Value = "Dummy Value" }
+                        AttributeValue = new AdditionalNeedItem { Code = "val_1", Value = "Dummy Value" },
+                        IsVisible = false
                     }
                 }
             };
@@ -49,7 +50,8 @@ namespace Hackney.Shared.Person.Tests.Boundary
                 {
                     Category = new AdditionalNeedItem { Code = "CAT_1", Value = "Dummy Category" },
                     Attribute = new AdditionalNeedItem { Code = "ATTR_1", Value = "Dummy Attribute" },
-                    AttributeValue = new AdditionalNeedItem { Code = "VAL_1", Value = "Dummy Value" }
+                    AttributeValue = new AdditionalNeedItem { Code = "VAL_1", Value = "Dummy Value" },
+                    IsVisible = false
                 }
             };
 
