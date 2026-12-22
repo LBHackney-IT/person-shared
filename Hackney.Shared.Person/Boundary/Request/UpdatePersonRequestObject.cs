@@ -44,7 +44,8 @@ namespace Hackney.Shared.Person.Boundary.Request
             {
                 Category = NormalizeItem(need.Category),
                 Attribute = NormalizeItem(need.Attribute),
-                AttributeValue = NormalizeItem(need.AttributeValue)
+                AttributeValue = NormalizeItem(need.AttributeValue),
+                IsVisible = need.IsVisible
             };
         }
 
